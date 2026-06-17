@@ -58,7 +58,7 @@ if [ -n "$force_color_prompt" ]; then
     fi
 fi
 
-. ~/.gits-git-prompt.sh
+. ~/bash_config/.gits-git-prompt.sh
 
 GIT_PS1_SHOWDIRTYSTATE=1
 GIT_PS1_SHOWSTASHSTATE=1
@@ -130,14 +130,6 @@ xterm*|rxvt*)
     ;;
 esac
 
-# running_in_docker() {
-#   awk -F/ '$2 == "docker"' /proc/self/cgroup | read
-# }
-
-# if running_in_docker; then
-#     PS1='\[\033[94m\]�\[\033[00m\] \@ \[\033[1;34m\]\w\[\033[00m\] \[\033[1;36m\]\$\[\033[00m\] '
-# fi
-
 # enable color support of ls and also add handy aliases
 if [ -x /usr/bin/dircolors ]; then
     test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
@@ -156,12 +148,8 @@ fi
 
 
 # Alias definitions.
-# You may want to put all your additions into a separate file like
-# ~/.bash_aliases, instead of adding them here directly.
-# See /usr/share/doc/bash-doc/examples in the bash-doc package.
-
-if [ -f ~/.bash_aliases ]; then
-    . ~/.bash_aliases
+if [ -f ~/bash_config/.bash_aliases ]; then
+    . ~/bash_config/.bash_aliases
 fi
 
 
@@ -180,6 +168,6 @@ fi
 eval `ssh-agent`
 ssh-add
 
-if [ -f ~/.env_vars ]; then
-    . ~/.env_vars
+if [ -f ~/bash_config/.env_vars ]; then
+    . ~/bash_config/.env_vars
 fi
